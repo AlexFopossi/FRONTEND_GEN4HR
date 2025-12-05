@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Task, TaskStatus, Employee } from '../types';
+import { v4 as uuidv4 } from 'uuid';
 import { UserPlus, Star, ChevronRight, Check, X, Mail, Briefcase, Plus, Clock, CheckCircle2, AlertCircle, Filter } from 'lucide-react';
 
 interface TasksProps {
@@ -8,9 +9,10 @@ interface TasksProps {
     setTasks: (tasks: Task[]) => void;
     darkMode: boolean;
     searchQuery: string;
+    showToast: (msg: string, type: 'success' | 'error') => void;
 }
 
-const Tasks: React.FC<TasksProps> = ({ tasks, employees, setTasks, darkMode, searchQuery }) => {
+const Tasks: React.FC<TasksProps> = ({ tasks, employees, setTasks, darkMode, searchQuery, showToast }) => {
     const [filterPriority, setFilterPriority] = useState<string | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [newTask, setNewTask] = useState<Partial<Task>>({
@@ -22,18 +24,44 @@ const Tasks: React.FC<TasksProps> = ({ tasks, employees, setTasks, darkMode, sea
         priority: 'Medium'
     });
 
+    const handleSubmit = () => {
+  // Validation simple
+  if (!newTask.title || !newTask.assigneeId) {
+    alert("Merci de remplir au moins le titre, l'assignée et le statut.");
+    return;
+  }
+
+  const taskToAdd: Task = {
+    id: uuidv4(),
+    title: newTask.title || "",
+    description: newTask.description || "",
+    assigneeId: newTask.assigneeId || "",
+    status: "TODO",
+    dueDate: newTask.dueDate || "",
+  };
+
+  // Ajout dans la liste
+  setTasks([...tasks, taskToAdd]);
+
+  // Reset du formulaire
+  setNewTask({
+    title: "",
+    description: "",
+    assigneeId: "",
+    status: "TODO",
+    dueDate: "",
+  });
+
+  // Fermer le modal
+  setIsModalOpen(false);
+};
+
+
 
     const handleStatusChange = (taskId: string, newStatus: TaskStatus) => {
         setTasks(tasks.map(t => t.id === taskId ? { ...t, status: newStatus } : t));
+        showToast(`Statut mis à jour: ${status}`, 'success');
     };
-
-    const getPriorityColor = (p: string) => {
-        switch (p) {
-            case 'High': return 'text-red-600 bg-red-50 border-red-100';
-            case 'Medium': return 'text-amber-600 bg-amber-50 border-amber-100';
-            default: return 'text-blue-600 bg-blue-50 border-blue-100';
-        }
-    }
 
     const columns = [
         { id: TaskStatus.TODO, label: 'À faire', color: darkMode ? 'bg-slate-800' : 'bg-slate-100' },
@@ -48,26 +76,18 @@ const Tasks: React.FC<TasksProps> = ({ tasks, employees, setTasks, darkMode, sea
     });
 
     return (
-        <div className="h-full flex flex-col">
+        <div className="space-y-6">
             {/* <div className="mb-6"> */}
-            <div className="flex justify-between items-center mb-6">
-                <div>
+            
+                <div className="flex justify-between items-center">
+                    <div>
                     <h2 className={`text-2xl font-bold ${darkMode ? 'text-white' : 'text-slate-800'}`}>Tâches RH</h2>
                     <p className="text-slate-500 text-sm">Suivi des activités et des délais</p>
-                </div>
-                <div className="flex gap-2">
-                    <div className={`flex items-center gap-1 p-1 rounded-lg border ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
-                        {['High', 'Medium', 'Low'].map(p => (
-                            <button
-                                key={p}
-                                onClick={() => setFilterPriority(filterPriority === p ? null : p)}
-                                className={`px-3 py-1 text-xs rounded-md transition-colors ${filterPriority === p ? 'bg-slate-200 text-slate-800 font-bold' : 'text-slate-500 hover:bg-slate-100'}`}
-                            >
-                                {p}
-                            </button>
-                        ))}
                     </div>
-                    <button className="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl flex items-center gap-2 transition-colors">
+               
+                    <button
+                     onClick={() => setIsModalOpen(true)}
+                     className="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl flex items-center gap-2 transition-colors">
                         <Plus size={18} />
                         <span> Tâche</span>
                     </button>
@@ -101,9 +121,7 @@ const Tasks: React.FC<TasksProps> = ({ tasks, employees, setTasks, darkMode, sea
                                     return (
                                         <div key={task.id} className={`p-4 rounded-xl shadow-sm border transition-all cursor-pointer group hover:shadow-md ${darkMode ? 'bg-slate-800 border-slate-700 hover:bg-slate-750' : 'bg-white border-slate-100/50'}`}>
                                             <div className="flex justify-between items-start mb-2">
-                                                <span className={`text-[10px] font-bold px-2 py-1 rounded-md border ${getPriorityColor(task.priority)}`}>
-                                                    {task.priority.toUpperCase()}
-                                                </span>
+                               
                                                 <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                                     {col.id !== TaskStatus.TODO && (
                                                         <button onClick={() => handleStatusChange(task.id, TaskStatus.TODO)} className="p-1 hover:bg-slate-100 rounded" title="Move to Todo">
@@ -138,8 +156,88 @@ const Tasks: React.FC<TasksProps> = ({ tasks, employees, setTasks, darkMode, sea
                         </div>
                     ))}
                 </div>
+                    {/* New Absence Modal */}
+                    {isModalOpen && (
+                    <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                        <div className={`rounded-2xl shadow-2xl p-6 w-full max-w-md ${darkMode ? 'bg-slate-800 text-white' : 'bg-white text-slate-800'}`}>
+                        
+                        {/* Header */}
+                        <div className="flex justify-between items-center mb-6">
+                            <h3 className="text-xl font-bold">Nouvelle Tâche</h3>
+                            <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+                            <X size={20}/>
+                            </button>
+                        </div>
+
+                        {/* Form */}
+                        <div className="space-y-4">
+                            {/* Title */}
+                            <div>
+                            <label className="block text-sm font-medium mb-1 opacity-70">Intitulé de la tâche</label>
+                            <input
+                                type="text"
+                                className={`w-full p-2.5 rounded-lg border outline-none ${darkMode ? 'bg-slate-700 border-slate-600' : 'bg-slate-50 border-slate-200'}`}
+                                value={newTask.title}
+                                onChange={e => setNewTask({ ...newTask, title: e.target.value })}
+                            />
+                            </div>
+
+                            {/* Description */}
+                            <div>
+                            <label className="block text-sm font-medium mb-1 opacity-70">Description</label>
+                            <textarea
+                                rows={3}
+                                className={`w-full p-2.5 rounded-lg border outline-none ${darkMode ? 'bg-slate-700 border-slate-600' : 'bg-slate-50 border-slate-200'}`}
+                                value={newTask.description}
+                                onChange={e => setNewTask({ ...newTask, description: e.target.value })}
+                            ></textarea>
+                            </div>
+
+                            {/* Assignee */}
+                            <div>
+                            <label className="block text-sm font-medium mb-1 opacity-70">Attribuer à</label>
+                            <select
+                                className={`w-full p-2.5 rounded-lg border outline-none ${darkMode ? 'bg-slate-700 border-slate-600' : 'bg-slate-50 border-slate-200'}`}
+                                value={newTask.assigneeId}
+                                onChange={e => setNewTask({ ...newTask, assigneeId: e.target.value })}
+                            >
+                                <option value="">-- Choisir un employé --</option>
+                                {employees.map(emp => (
+                                <option key={emp.id} value={emp.id}>{emp.name}</option>
+                                ))}
+                            </select>
+                            </div>
+
+                            {/* Status */}
+                            <div>
+                                <label className="block text-sm font-medium mb-1 opacity-70">Statut</label>
+                                <input
+                                    type="text"
+                                    value="A FAIRE"
+                                    disabled
+                                    className={`w-full p-2.5 rounded-lg border outline-none 
+                                    ${darkMode ? 'bg-slate-700 border-slate-600 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-500'}
+                                    `}
+                                />
+                            </div>
+
+
+                        </div>
+
+                        {/* Actions */}
+                        <div className="mt-8 flex justify-end gap-3">
+                            <button onClick={() => setIsModalOpen(false)} className="px-4 py-2 rounded-lg opacity-70 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                            Annuler
+                            </button>
+                            <button onClick={handleSubmit} className="px-4 py-2 bg-genuka-600 text-white rounded-lg hover:bg-genuka-700">
+                            Créer
+                            </button>
+                        </div>
+                        </div>
+                    </div>
+                    )}
             </div>
-        </div>
+    
             );
 };
 

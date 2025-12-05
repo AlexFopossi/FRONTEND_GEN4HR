@@ -2,6 +2,10 @@ import React, { useState } from 'react';
 import { Payroll, Employee, PaymentStatus } from '../types';
 import { CreditCard, CheckCircle, AlertCircle, Loader2, Download, FileText } from 'lucide-react';
 import { analyzePayroll } from '../services/geminiService';
+// Import des mockData
+import { initialPayrolls, initialEmployees } from '../services/mockData'; // <-- adapte le chemin
+
+
 
 interface PayrollProps {
   payrolls: Payroll[];
@@ -11,10 +15,16 @@ interface PayrollProps {
   showToast: (msg: string, type: 'success' | 'error') => void;
 }
 
-const PayrollComp: React.FC<PayrollProps> = ({ payrolls, employees, updatePayrollStatus, darkMode, showToast }) => {
+const PayrollComp: React.FC<PayrollProps> = ({ updatePayrollStatus, darkMode, showToast }) => {
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [aiAnalysis, setAiAnalysis] = useState<string>("");
   const [analyzing, setAnalyzing] = useState(false);
+
+  // Utilisation des mockData
+  const payrolls: Payroll[] = initialPayrolls;
+  const employees: Employee[] = initialEmployees;
+
+
 
   // Taramoney API Integration Simulation
   const handlePayment = async (payrollId: string, amount: number) => {
@@ -30,7 +40,7 @@ const PayrollComp: React.FC<PayrollProps> = ({ payrolls, employees, updatePayrol
 
   const handleAnalyze = async () => {
     setAnalyzing(true);
-    const dataSummary = payrolls.map(p => `${p.month}: ${p.amount}€ (${p.status})`).join(', ');
+    const dataSummary = payrolls.map(p => `${p.month}: ${p.amount}XAF (${p.status})`).join(', ');
     const result = await analyzePayroll(dataSummary);
     setAiAnalysis(result);
     setAnalyzing(false);
@@ -57,13 +67,6 @@ const PayrollComp: React.FC<PayrollProps> = ({ payrolls, employees, updatePayrol
           <h2 className={`text-2xl font-bold ${darkMode ? 'text-white' : 'text-slate-800'}`}>Gestion de la Paie</h2>
           <p className="text-slate-500 text-sm">Paiements sécurisés via Taramoney</p>
         </div>
-        <button 
-            onClick={handleAnalyze} 
-            className="text-sm text-purple-600 bg-purple-50 px-3 py-2 rounded-lg hover:bg-purple-100 flex items-center gap-2"
-        >
-            <Loader2 className={analyzing ? "animate-spin" : ""} size={16} />
-            {analyzing ? 'Analyse...' : 'Analyser avec Gemini'}
-        </button>
       </div>
 
       {aiAnalysis && (
@@ -96,7 +99,7 @@ const PayrollComp: React.FC<PayrollProps> = ({ payrolls, employees, updatePayrol
                     </div>
                   </td>
                   <td className="p-4 text-slate-500">{payroll.month}</td>
-                  <td className={`p-4 font-bold ${darkMode ? 'text-white' : 'text-slate-800'}`}>{payroll.amount.toLocaleString()} €</td>
+                  <td className={`p-4 font-bold ${darkMode ? 'text-white' : 'text-slate-800'}`}>{emp.salary.toLocaleString()} XAF</td>
                   <td className="p-4">
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(payroll.status)}`}>
                       {payroll.status}

@@ -44,9 +44,9 @@ const SettingsComp: React.FC<SettingsProps> = ({ settings, setSettings, resetDat
                         onChange={(e) => setLocalSettings({...localSettings, currency: e.target.value})}
                         className={`w-full p-2 rounded-lg border focus:ring-2 focus:ring-genuka-500 outline-none ${darkMode ? 'bg-slate-700 border-slate-600 text-white' : 'bg-white border-slate-200'}`}
                     >
-                        <option value="EUR">EUR (€)</option>
+                        <option value="EUR">EUR (XAF)</option>
                         <option value="USD">USD ($)</option>
-                        <option value="XOF">XOF (CFA)</option>
+                        <option value="XAF">XAF (CFA)</option>
                     </select>
                 </div>
             </div>

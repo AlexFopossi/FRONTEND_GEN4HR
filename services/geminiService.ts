@@ -19,7 +19,7 @@ export const generateContract = async (employeeName: string, role: string, salar
     try {
         const response = await ai.models.generateContent({
             model: 'gemini-2.5-flash',
-            contents: `Rédige un contrat de travail formel (CDI) pour la société Genuka (basée à Paris) et l'employé ${employeeName}. Poste: ${role}. Salaire annuel: ${salary}€. Date de début: ${startDate}. Utilise un ton juridique professionnel. Formate avec des titres HTML <h3> et des paragraphes <p>.`
+            contents: `Rédige un contrat de travail formel (CDI) pour la société Genuka (basée à Paris) et l'employé ${employeeName}. Poste: ${role}. Salaire annuel: ${salary}XAF. Date de début: ${startDate}. Utilise un ton juridique professionnel. Formate avec des titres HTML <h3> et des paragraphes <p>.`
         });
         return response.text || "Erreur de génération du contrat.";
     } catch (error) {

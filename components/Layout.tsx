@@ -43,15 +43,15 @@ const Layout: React.FC<LayoutProps> = ({
   const menuItems = [
     { id: 'dashboard', label: 'Tableau de bord', icon: LayoutDashboard },
     { id: 'employees', label: 'Employés', icon: Users },
-    { id: 'calendar', label: 'Calendrier', icon: CalendarDays }, // Added Calendar
-    { id: 'recruitment', label: 'Recrutement', icon: Briefcase },
+    //{ id: 'calendar', label: 'Calendrier', icon: CalendarDays }, // Added Calendar
+    //{ id: 'recruitment', label: 'Recrutement', icon: Briefcase },
     { id: 'payroll', label: 'Paie & Taramoney', icon: CreditCard },
     { id: 'tasks', label: 'Tâches', icon: CheckSquare },
-    { id: 'absences', label: 'Congés', icon: Sun }, // Changed Icon
+   // { id: 'absences', label: 'Congés', icon: Sun }, // Changed Icon
     { id: 'documents', label: 'Documents', icon: FolderOpen },
     { id: 'reports', label: 'Rapports', icon: BarChart3 },
     { id: 'settings', label: 'Paramètres', icon: Settings },
-    { id: 'ai-assistant', label: 'Genuka AI', icon: Sparkles },
+    //{ id: 'ai-assistant', label: 'Genuka AI', icon: Sparkles },
   ];
 
   const unreadCount = notifications.filter(n => !n.read).length;

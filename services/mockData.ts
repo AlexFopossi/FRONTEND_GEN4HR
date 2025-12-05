@@ -6,7 +6,7 @@ export const initialEmployees: Employee[] = [
     name: 'Sophie Martin',
     email: 'sophie.m@genuka.com',
     role: EmployeeRole.HR,
-    salary: 4500,
+    salary: 250000,
     avatar: 'https://picsum.photos/150/150?random=1',
     joinedDate: '2023-01-15',
     status: 'Active',
@@ -17,7 +17,7 @@ export const initialEmployees: Employee[] = [
     name: 'Thomas Dubois',
     email: 'thomas.d@genuka.com',
     role: EmployeeRole.DEV,
-    salary: 5200,
+    salary: 300000,
     avatar: 'https://picsum.photos/150/150?random=2',
     joinedDate: '2023-03-10',
     status: 'Active',
@@ -28,10 +28,10 @@ export const initialEmployees: Employee[] = [
     name: 'Amine Diallo',
     email: 'amine.d@genuka.com',
     role: EmployeeRole.DESIGN,
-    salary: 4800,
+    salary: 200000,
     avatar: 'https://picsum.photos/150/150?random=3',
     joinedDate: '2023-06-22',
-    status: 'Leave',
+    status: 'Inactive',
     performance: 95
   },
   {
@@ -39,10 +39,10 @@ export const initialEmployees: Employee[] = [
     name: 'Julie Lefevre',
     email: 'julie.l@genuka.com',
     role: EmployeeRole.MARKETING,
-    salary: 4200,
+    salary: 120000,
     avatar: 'https://picsum.photos/150/150?random=4',
     joinedDate: '2023-11-01',
-    status: 'Onboarding',
+    status: 'Active',
     performance: 75
   }
 ];

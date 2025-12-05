@@ -4,13 +4,10 @@ import Dashboard from './components/Dashboard';
 import Employees from './components/Employees';
 import PayrollComp from './components/Payroll';
 import Tasks from './components/Tasks';
-import Assistant from './components/Assistant';
 import Absences from './components/Absences';
-import Recruitment from './components/Recruitment';
 import Documents from './components/Documents';
 import Reports from './components/Reports';
 import SettingsComp from './components/Settings';
-import CalendarView from './components/CalendarView';
 import { initialEmployees, initialTasks, initialPayrolls, initialAbsences, initialNotifications, initialCandidates, initialDocuments, initialSettings } from './services/mockData';
 import { Employee, Task, Payroll, PaymentStatus, Absence, Notification, Candidate, Document, AppSettings, EmployeeRole } from './types';
 
@@ -70,7 +67,7 @@ const App: React.FC = () => {
           salary: 4000,
           avatar: `https://picsum.photos/150/150?random=${Math.random()}`,
           joinedDate: new Date().toISOString().split('T')[0],
-          status: 'Onboarding',
+          status: 'Active',
           performance: 50
       };
       addEmployee(newEmp);
@@ -105,11 +102,11 @@ const App: React.FC = () => {
           employees={employees} addEmployee={addEmployee} 
           searchQuery={searchQuery} darkMode={darkMode} showToast={showToast}
         />;
-      case 'calendar':
-        return <CalendarView 
-          absences={absences} payrolls={payrolls} tasks={tasks} 
-          darkMode={darkMode} showToast={showToast}
-        />;
+      // case 'calendar':
+      //   return <CalendarView 
+      //     absences={absences} payrolls={payrolls} tasks={tasks} 
+      //     darkMode={darkMode} showToast={showToast}
+      //   />;
       case 'payroll':
         return <PayrollComp 
           payrolls={payrolls} employees={employees} 
@@ -120,24 +117,24 @@ const App: React.FC = () => {
           tasks={tasks} employees={employees} setTasks={setTasks} 
           darkMode={darkMode} searchQuery={searchQuery}
         />;
-      case 'absences':
-        return <Absences 
-          absences={absences} employees={employees} setAbsences={setAbsences}
-          darkMode={darkMode} showToast={showToast}
-        />;
-      case 'recruitment':
-          return <Recruitment 
-            candidates={candidates} setCandidates={setCandidates} hireCandidate={hireCandidate}
-            darkMode={darkMode} showToast={showToast}
-          />
+      // case 'absences':
+      //   return <Absences 
+      //     absences={absences} employees={employees} setAbsences={setAbsences}
+      //     darkMode={darkMode} showToast={showToast}
+      //   />;
+      // case 'recruitment':
+      //     return <Recruitment 
+      //       candidates={candidates} setCandidates={setCandidates} hireCandidate={hireCandidate}
+      //       darkMode={darkMode} showToast={showToast}
+      //     />
       case 'documents':
           return <Documents documents={documents} setDocuments={setDocuments} darkMode={darkMode} showToast={showToast} />
       case 'reports':
           return <Reports employees={employees} absences={absences} darkMode={darkMode} />
       case 'settings':
           return <SettingsComp settings={settings} setSettings={setSettings} resetData={resetData} darkMode={darkMode} />
-      case 'ai-assistant':
-        return <Assistant />;
+      // case 'ai-assistant':
+      //   return <Assistant />;
       default:
         return <Dashboard 
           employees={employees} tasks={tasks} payrolls={payrolls} notifications={notifications}

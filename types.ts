@@ -74,7 +74,7 @@ export interface Task {
   // status: TaskStatus;  // TODO mettre le TaskStatus dans task.ts
   status: string;
   dueDate: string; //TODO mettre en heure
-  priority: 'High' | 'Medium' | 'Low';
+  priority?: 'High' | 'Medium' | 'Low';
 }
 
 export interface Payroll {
