@@ -44,7 +44,7 @@ const Dashboard: React.FC<DashboardProps> = ({ employees, tasks, payrolls, notif
   return (
     <div className="space-y-6">
       {/* Announcement Banner (New Feature) */}
-      <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg flex items-center justify-between">
+       {/* <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg flex items-center justify-between">
           <div className="flex items-center gap-4">
               <div className="bg-white/20 p-3 rounded-full backdrop-blur-sm">
                   <Megaphone size={24} className="text-white" />
@@ -57,7 +57,7 @@ const Dashboard: React.FC<DashboardProps> = ({ employees, tasks, payrolls, notif
           <button onClick={() => showToast("Annonce masquée", "success")} className="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg text-sm backdrop-blur-sm transition-colors">
               Masquer
           </button>
-      </div>
+      </div> */}
 
       {/* Quick Actions Row */}
       <div className="flex gap-4 overflow-x-auto pb-2">
@@ -69,6 +69,9 @@ const Dashboard: React.FC<DashboardProps> = ({ employees, tasks, payrolls, notif
         </button>
         <button onClick={() => setActiveTab('absences')} className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white rounded-xl shadow-lg shadow-emerald-500/30 hover:scale-105 transition-transform whitespace-nowrap">
             <CalendarDays size={18} /> Gérer Congés
+        </button>
+        <button onClick={() => setActiveTab('tasks')} className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-white rounded-xl shadow-lg shadow-yellow-500/30 hover:scale-105 transition-transform whitespace-nowrap">
+            <Plus size={18} /> Ajouter Tâche
         </button>
       </div>
 

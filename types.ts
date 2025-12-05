@@ -9,6 +9,7 @@ export enum EmployeeRole {
 export enum TaskStatus {
   TODO = 'À faire',
   IN_PROGRESS = 'En cours',
+  IN_REVIEW = 'En revue',
   DONE = 'Terminé'
 }
 
@@ -60,7 +61,7 @@ export interface Employee {
   salary: number;
   avatar: string;
   joinedDate: string;
-  status: 'Active' | 'Onboarding' | 'Leave';
+  status: 'Active' | 'Inactive';
   performance: number; // 0-100
   managerId?: string; // For Org Chart
 }
@@ -70,8 +71,9 @@ export interface Task {
   title: string;
   description: string;
   assigneeId: string;
-  status: TaskStatus;
-  dueDate: string;
+  // status: TaskStatus;  // TODO mettre le TaskStatus dans task.ts
+  status: string;
+  dueDate: string; //TODO mettre en heure
   priority: 'High' | 'Medium' | 'Low';
 }
 
