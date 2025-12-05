@@ -219,18 +219,18 @@ const Employees: React.FC<EmployeesProps> = ({ employees, addEmployee, searchQue
 
                <div className="pt-4 border-t border-slate-100">
                   <div className="flex justify-between items-center mb-2">
-                     <label className="block text-sm font-medium text-slate-700">Description de poste (IA)</label>
+                     <label className="block text-sm font-medium text-slate-700">Description de poste</label>
                      <button 
                        onClick={handleGenerateDesc}
                        disabled={isGenerating}
                        className="text-xs bg-purple-50 text-purple-600 px-2 py-1 rounded-lg hover:bg-purple-100"
                      >
-                       {isGenerating ? 'Génération...' : 'Générer avec Gemini'}
+                       {/* {isGenerating ? 'Génération...' : 'Générer avec Gemini'} */}
                      </button>
                   </div>
-                  <div className="p-3 bg-slate-50 rounded-lg text-sm text-slate-600 min-h-[100px] whitespace-pre-wrap">
+                  {/* <div className="p-3 bg-slate-50 rounded-lg text-sm text-slate-600 min-h-[100px] whitespace-pre-wrap">
                     {generatedDesc || 'Cliquez sur générer pour obtenir une ébauche de fiche de poste...'}
-                  </div>
+                  </div> */}
                </div>
             </div>
             <div className="p-6 border-t border-slate-100 flex justify-end gap-3">

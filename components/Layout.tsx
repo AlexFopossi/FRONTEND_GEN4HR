@@ -61,7 +61,8 @@ const Layout: React.FC<LayoutProps> = ({
       {/* Sidebar */}
       <aside className={`w-64 border-r flex flex-col shadow-sm z-10 transition-colors duration-300 ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
         <div className={`p-6 border-b flex items-center gap-2 ${darkMode ? 'border-slate-700' : 'border-slate-100'}`}>
-          <div className="w-8 h-8 bg-gradient-to-br from-genuka-500 to-genuka-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-genuka-500/30">
+          {/* <div className="w-8 h-8 bg-gradient-to-br from-genuka-500 to-genuka-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-genuka-500/30"> */}
+          <div className="w-8 h-8 bg-gradient-to-br from-red-500 to-red-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-genuka-500/30">
             {settings.companyName.charAt(0)}
           </div>
           <span className={`text-xl font-bold tracking-tight ${darkMode ? 'text-white' : 'text-slate-800'}`}>{settings.companyName}<span className="text-genuka-500">HR</span></span>
@@ -189,7 +190,7 @@ const Layout: React.FC<LayoutProps> = ({
         </div>
         
         {/* Background Decor */}
-        <div className={`absolute top-0 left-0 w-full h-96 bg-gradient-to-b pointer-events-none -z-10 ${darkMode ? 'from-genuka-900/20 to-transparent' : 'from-genuka-50/50 to-transparent'}`}></div>
+        <div className={`absolute top-0 left-0 w-full h-96 bg-gradient-to-b pointer-events-none -z-10 ${darkMode ? 'from-green-900/20 to-transparent' : 'from-green-50/50 to-transparent'}`}></div>
       </main>
     </div>
   );

@@ -59,13 +59,13 @@ const Dashboard: React.FC<DashboardProps> = ({ darkMode, setActiveTab, showToast
         <button onClick={() => setActiveTab('employees')} className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl shadow-lg hover:scale-105 transition-transform">
           <Plus size={18} /> Ajouter Employé
         </button>
-        <button onClick={() => setActiveTab('payroll')} className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-xl shadow-lg hover:scale-105 transition-transform">
+        <button onClick={() => setActiveTab('payroll')} className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-xl shadow-lg hover:scale-105 transition-transform">
           <Zap size={18} /> Payer Salaires
         </button>
         <button onClick={() => setActiveTab('absences')} className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white rounded-xl shadow-lg hover:scale-105 transition-transform">
           <CalendarDays size={18} /> Gérer Congés
         </button>
-        <button onClick={() => setActiveTab('tasks')} className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-white rounded-xl shadow-lg hover:scale-105 transition-transform">
+        <button onClick={() => setActiveTab('tasks')} className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-400 to-purple-500 text-white rounded-xl shadow-lg hover:scale-105 transition-transform">
           <Plus size={18} /> Ajouter Tâche
         </button>
       </div>
@@ -90,7 +90,8 @@ const Dashboard: React.FC<DashboardProps> = ({ darkMode, setActiveTab, showToast
                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#94a3b8' }} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fill: '#94a3b8' }} />
                 <Tooltip contentStyle={{ borderRadius: '8px', border: 'none', backgroundColor: darkMode ? '#1e293b' : '#fff', color: darkMode ? '#fff' : '#000' }} cursor={{ fill: darkMode ? '#334155' : '#f8fafc' }} />
-                <Bar dataKey="salary" fill="#6366f1" radius={[4, 4, 0, 0]} barSize={40} />
+                {/* <Bar dataKey="salary" fill="#6366f1" radius={[4, 4, 0, 0]} barSize={40} /> */}
+                <Bar dataKey="salary" fill="#F4A300" radius={[4, 4, 0, 0]} barSize={40} />
               </BarChart>
             </ResponsiveContainer>
           </div>
